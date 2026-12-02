@@ -1,6 +1,5 @@
 ASM_MODULES = crasm_main.asm \
 registers.asm \
-rpmTable.asm \
 mpy16.asm \
 reset.asm \
 mainLoop.asm \
@@ -36,6 +35,8 @@ stepperMtr2.asm \
 serialPort.asm \
 simulator.asm \
 vectors.asm
+
+CRASM = crasm
 
 FINALIZE = ../utils/finalize
 FINALIZE_SRC = ../utils/finalize.c
@@ -76,7 +77,7 @@ $(IMAGE_UNFIXED): $(SREC) $(SREC2BIN)
 	$(SREC2BIN) -o 0xC000 $(SREC) $(IMAGE_UNFIXED)
 
 $(SREC): data.asm $(ASM_MODULES)
-	crasm -o $(SREC) -l crasm_main.asm
+	$(CRASM) -o $(SREC) -l crasm_main.asm
 
 $(FINALIZE): $(FINALIZE_SRC)
 	$(CC) -o $(FINALIZE) $(FINALIZE_SRC)
